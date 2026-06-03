@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para la Mejor Mamá del Mundo ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #f4a7b9;
+    --rose-light: #fce4ec;
+    --rose-pale: #fdf0f5;
+    --rose-deep: #e8819a;
+    --blush: #f8c8d4;
+    --powder: #f2a0b8;
+    --gold: #d4a84b;
+    --gold-light: #f0d080;
+    --cream: #fffaf8;
+    --white: #ffffff;
+    --text-dark: #4a2840;
+    --text-mid: #7a4060;
+    --text-soft: #a06080;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ──────────── WELCOME SCREEN ──────────── */
+  #welcome-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(145deg, #fce4ec 0%, #f8c8d4 30%, #ffeef5 60%, #fff5f8 100%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    transition: opacity 1s ease, visibility 1s ease;
+  }
+  #welcome-screen.hidden { opacity: 0; visibility: hidden; }
+
+  .welcome-flowers {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    animation: floatFlowers 3s ease-in-out infinite;
+  }
+  @keyframes floatFlowers {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+  }
+
+  .welcome-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    animation: fadeSlideIn 1.2s ease forwards;
+  }
+  .welcome-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--text-mid);
+    margin-bottom: 2.5rem;
+    font-style: italic;
+    animation: fadeSlideIn 1.6s ease forwards;
+  }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .enter-btn {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.9rem 3rem;
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    box-shadow: 0 8px 30px rgba(232,129,154,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeSlideIn 2s ease forwards;
+  }
+  .enter-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 40px rgba(232,129,154,0.55);
+  }
+
+  .welcome-decoration {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.2;
+    animation: driftAround 8s ease-in-out infinite;
+  }
+  @keyframes driftAround {
+    0%,100% { transform: translate(0,0) rotate(0deg); }
+    25% { transform: translate(10px,-15px) rotate(10deg); }
+    50% { transform: translate(-5px,-8px) rotate(-5deg); }
+    75% { transform: translate(8px,5px) rotate(8deg); }
+  }
+
+  /* ──────────── FLOATING HEARTS ──────────── */
+  #hearts-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    overflow: hidden;
+  }
+  .floating-heart {
+    position: absolute;
+    bottom: -60px;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { bottom: -60px; opacity: 0; transform: translateX(0) rotate(0deg); }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.4; }
+    100% { bottom: 110%; opacity: 0; transform: translateX(30px) rotate(20deg); }
+  }
+
+  /* ──────────── NAV ──────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(244,167,185,0.3);
+    padding: 0.8rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.6rem;
+    color: var(--rose-deep);
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--rose-deep); }
+
+  /* ──────────── HERO ──────────── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #fce4ec 0%, #fff0f5 40%, #ffeef8 70%, #fdf5f0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-flower {
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.06;
+    user-select: none;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(244,167,185,0.2);
+    border: 1px solid rgba(244,167,185,0.5);
+    color: var(--rose-deep);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    padding: 0.4rem 1.5rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .hero-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .hero-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.2vw, 1.2rem);
+    color: var(--text-mid);
+    line-height: 1.9;
+    font-style: italic;
+    max-width: 650px;
+    margin: 0 auto 2rem;
+  }
+  .hero-heart { font-size: 2.5rem; animation: heartbeat 1.5s ease-in-out infinite; }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    15% { transform: scale(1.25); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+  }
+  .hero-decorations {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    opacity: 0.6;
+  }
+
+  /* ──────────── SECTION BASE ──────────── */
+  section { padding: 5rem 2rem; }
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--rose-deep);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--text-dark);
+    margin-bottom: 0.8rem;
+  }
+  .section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--rose);
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    max-width: 100px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+  }
+
+  /* ──────────── ADMIRATION ──────────── */
+  #admiration { background: var(--cream); }
+  .admiration-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .admire-card {
+    background: white;
+    border: 1px solid rgba(244,167,185,0.25);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .admire-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rose), var(--rose-deep));
+  }
+  .admire-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(232,129,154,0.2);
+  }
+  .admire-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .admire-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.7rem;
+  }
+  .admire-text {
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+  }
+
+  /* ──────────── GALLERY ──────────── */
+  #gallery { background: linear-gradient(180deg, #fce4ec 0%, #fff5f8 100%); }
+  .gallery-track {
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+    padding: 1rem 2rem 2rem;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .gallery-track::-webkit-scrollbar { display: none; }
+  .polaroid {
+    flex: 0 0 220px;
+    background: white;
+    padding: 12px 12px 40px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    border-radius: 4px;
+    transform: rotate(-2deg);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+  }
+  .polaroid:nth-child(even) { transform: rotate(2deg); }
+  .polaroid:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    z-index: 10;
+  }
+  .polaroid-img {
+    width: 196px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 2px;
+    display: block;
+  }
+  .polaroid-caption {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem;
+    color: var(--text-mid);
+    text-align: center;
+    margin-top: 0.5rem;
+    line-height: 1.4;
+    font-style: italic;
+  }
+  .gallery-arrows {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .gallery-arrows button {
+    background: white;
+    border: 1px solid var(--rose);
+    color: var(--rose-deep);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  .gallery-arrows button:hover { background: var(--rose); color: white; }
+
+  /* ──────────── 50 RAZONES ──────────── */
+  #razones { background: var(--cream); }
+  .razones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .razon-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.4rem 1.6rem;
+    border-left: 4px solid var(--rose);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .razon-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease;
+  }
+  .razon-card:hover {
+    transform: translateX(6px);
+    box-shadow: 0 8px 30px rgba(244,167,185,0.25);
+  }
+  .razon-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--rose);
+    min-width: 36px;
+    line-height: 1;
+  }
+  .razon-text {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+    padding-top: 0.2rem;
+  }
+
+  /* ──────────── MÚSICA ──────────── */
+  #musica { background: linear-gradient(160deg, #fdf0f5, #fce4ec); }
+  .music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .music-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(244,167,185,0.15);
+    transition: transform 0.3s ease;
+  }
+  .music-card:hover { transform: translateY(-4px); }
+  .music-card iframe { width: 100%; border: none; display: block; }
+
+  /* ──────────── POEMAS ──────────── */
+  #poemas { background: var(--cream); }
+  .poems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.8rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .poem-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(244,167,185,0.2);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  .poem-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.4s ease;
+  }
+  .poem-card::after {
+    content: '"';
+    position: absolute;
+    top: -10px; right: 20px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 6rem;
+    color: var(--rose-light);
+    line-height: 1;
+  }
+  .poem-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(244,167,185,0.2);
+  }
+  .poem-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--rose-deep);
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rose-light);
+  }
+  .poem-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.9;
+    font-style: italic;
+    white-space: pre-line;
+  }
+
+  /* ──────────── CARTA ──────────── */
+  #carta { background: linear-gradient(160deg, #fff5f8, #fce4ec); }
+  .carta-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 3.5rem;
+    box-shadow: 0 20px 70px rgba(244,167,185,0.2);
+    position: relative;
+    border: 1px solid rgba(244,167,185,0.2);
+  }
+  .carta-wrapper::before {
+    content: '♡';
+    position: absolute;
+    top: 2rem; right: 2.5rem;
+    font-size: 3rem;
+    color: var(--rose-light);
+  }
+  .carta-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+  }
+  .carta-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--text-mid);
+    font-style: italic;
+  }
+  .carta-firma {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: var(--rose-deep);
+    margin-top: 2rem;
+    text-align: right;
+  }
+
+  /* ──────────── CUENTA REGRESIVA ──────────── */
+  #sorpresa {
+    background: linear-gradient(135deg, #fce4ec 0%, #f8c8d4 50%, #ffeef5 100%);
+    text-align: center;
+  }
+  .sorpresa-box {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    box-shadow: 0 20px 60px rgba(244,167,185,0.3);
+    border: 1px solid rgba(244,167,185,0.3);
+  }
+  .sorpresa-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+  }
+  .sorpresa-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--text-mid);
+    font-style: italic;
+    line-height: 1.9;
+    margin-bottom: 2.5rem;
+  }
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .count-block {
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: white;
+    border-radius: 16px;
+    padding: 1.2rem 1.5rem;
+    min-width: 90px;
+    text-align: center;
+  }
+  .count-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1;
+    display: block;
+  }
+  .count-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    opacity: 0.85;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* ──────────── FOOTER ──────────── */
+  footer {
+    background: linear-gradient(135deg, var(--text-dark), #7a2045);
+    color: white;
+    text-align: center;
+    padding: 3.5rem 2rem;
+  }
+  .footer-main {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    margin-bottom: 1rem;
+  }
+  .footer-contact {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 1rem;
+    line-height: 1.8;
+  }
+  .footer-heart { font-size: 1.5rem; margin: 1rem 0; }
+  .footer-flowers { font-size: 1.2rem; opacity: 0.5; margin-top: 1.5rem; letter-spacing: 0.5rem; }
+
+  /* ──────────── SCROLL TO TOP ──────────── */
+  #scroll-top {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: white;
+    border: none;
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    z-index: 400;
+    box-shadow: 0 4px 20px rgba(232,129,154,0.5);
+    transition: opacity 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  #scroll-top.visible { opacity: 1; transform: translateY(0); }
+  #scroll-top:hover { transform: translateY(-4px) scale(1.1); }
+
+  /* ──────────── LOVE POPUP ──────────── */
+  .love-popup {
+    position: fixed;
+    bottom: 6rem; left: 50%;
+    transform: translateX(-50%) translateY(30px);
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    box-shadow: 0 8px 30px rgba(232,129,154,0.45);
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .love-popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ──────────── SCROLL ANIMATIONS ──────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ──────────── TYPEWRITER ──────────── */
+  .typewriter { border-right: 2px solid var(--rose-deep); animation: blink 0.8s step-end infinite; }
+  @keyframes blink { 50% { border-color: transparent; } }
+
+  /* ──────────── SHIMMER EFFECT ──────────── */
+  .shimmer-bg {
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.6) 50%, transparent 60%);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* ──────────── PARTICLE CANVAS ──────────── */
+  #sparkle-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 50;
+    width: 100%; height: 100%;
+  }
+
+  /* ──────────── RESPONSIVE ──────────── */
+  @media (max-width: 600px) {
+    nav { padding: 0.7rem 1rem; }
+    .nav-links { display: none; }
+    .carta-wrapper { padding: 2rem 1.5rem; }
+    .razones-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SPARKLE CANVAS -->
+<canvas id="sparkle-canvas"></canvas>
+
+<!-- FLOATING HEARTS -->
+<div id="hearts-container"></div>
+
+<!-- LOVE POPUP -->
+<div class="love-popup" id="love-popup">✨ Te amo tanto, mamá ✨</div>
+
+<!-- WELCOME SCREEN -->
+<div id="welcome-screen">
+  <div class="welcome-decoration" style="top:10%; left:8%;">🌸</div>
+  <div class="welcome-decoration" style="top:15%; right:10%; animation-delay:1s;">🌷</div>
+  <div class="welcome-decoration" style="bottom:20%; left:6%; animation-delay:2s;">💐</div>
+  <div class="welcome-decoration" style="bottom:15%; right:8%; animation-delay:0.5s;">🌺</div>
+  <div class="welcome-decoration" style="top:40%; left:3%; animation-delay:1.5s;">✨</div>
+  <div class="welcome-decoration" style="top:40%; right:3%; animation-delay:2.5s;">✨</div>
+  <div class="welcome-flowers">🌸 💕 🌸</div>
+  <h1 class="welcome-title">Para la mujer más increíble del universo ❤️</h1>
+  <p class="welcome-sub">Mamá, esta página fue creada especialmente para ti.</p>
+  <button class="enter-btn" onclick="enterPage()">Entrar ✨</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Para Mamá ❤️</div>
+  <ul class="nav-links">
+    <li><a href="#admiration">Lo que admiro</a></li>
+    <li><a href="#gallery">Recuerdos</a></li>
+    <li><a href="#razones">50 Razones</a></li>
+    <li><a href="#musica">Música</a></li>
+    <li><a href="#poemas">Poemas</a></li>
+    <li><a href="#carta">Carta</a></li>
+    <li><a href="#sorpresa">Sorpresa</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-flower" style="top:5%;left:-2%;transform:rotate(-15deg)">🌸</div>
+  <div class="hero-bg-flower" style="bottom:5%;right:-2%;transform:rotate(20deg)">🌺</div>
+  <div class="hero-bg-flower" style="top:20%;right:5%;transform:rotate(10deg)">💐</div>
+  <div class="hero-bg-flower" style="bottom:15%;left:3%;transform:rotate(-10deg)">🌷</div>
+  <div class="hero-content">
+    <div class="hero-badge">🌸 Con todo mi amor 🌸</div>
+    <h1 class="hero-title">Mi mamá, mi mayor orgullo ❤️</h1>
+    <p class="hero-text">
+      "Mamá, gracias por enseñarme a ser fuerte cuando la vida se pone difícil, por demostrarme que el amor verdadero existe y por ser la persona que jamás me ha soltado la mano. Eres mi hogar, mi refugio, mi ejemplo más grande."
+    </p>
+    <div class="hero-heart">❤️</div>
+    <div class="hero-decorations">
+      <span>🌸</span><span>🌷</span><span>💕</span><span>🌺</span><span>✨</span>
+    </div>
+  </div>
+</section>
+
+<!-- LO QUE ADMIRO -->
+<section id="admiration">
+  <div class="section-header reveal">
+    <div class="section-tag">✨ Lo que más admiro de ti</div>
+    <h2 class="section-title">Eres todo lo que admiro</h2>
+    <div class="section-divider">🌸</div>
+  </div>
+  <div class="admiration-grid">
+    <div class="admire-card reveal">
+      <div class="admire-icon">❤️</div>
+      <h3 class="admire-title">Tu fortaleza</h3>
+      <p class="admire-text">Has enfrentado tormentas que hubieran derribado a cualquiera, y siempre te has levantado con más fuerza que antes. Eres la persona más valiente que conozco.</p>
+    </div>
+    <div class="admire-card reveal">
+      <div class="admire-icon">🌷</div>
+      <h3 class="admire-title">Tu ternura</h3>
+      <p class="admire-text">Tienes la capacidad de convertir cualquier momento difícil en un abrazo que lo sana todo. Tu ternura es el regalo más grande que la vida me pudo dar.</p>
+    </div>
+    <div class="admire-card reveal">
+      <div class="admire-icon">⭐</div>
+      <h3 class="admire-title">Tu valentía</h3>
+      <p class="admire-text">Nunca te has rendido ante nada. Cada obstáculo lo has convertido en una lección, y cada caída en una razón para volar más alto.</p>
+    </div>
+    <div class="admire-card reveal">
+      <div class="admire-icon">🛡️</div>
+      <h3 class="admire-title">Tu protección</h3>
+      <p class="admire-text">Siempre has puesto a tu familia por delante de todo. Tu amor es el escudo más poderoso del mundo, y bajo él siempre me he sentido segura.</p>
+    </div>
+    <div class="admire-card reveal">
+      <div class="admire-icon">🌸</div>
+      <h3 class="admire-title">Tu belleza interior</h3>
+      <p class="admire-text">Eres hermosa en todo lo que eres. En tu sonrisa, en tu forma de hablar, en cómo cuidas a quienes amas. Eres la persona más bella del mundo para mí.</p>
+    </div>
+    <div class="admire-card reveal">
+      <div class="admire-icon">✨</div>
+      <h3 class="admire-title">Tu perseverancia</h3>
+      <p class="admire-text">Nunca has dejado de luchar. Cada mañana te levantas con una fuerza que me inspira a ser mejor. Eres mi razón para nunca rendirme.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <div class="section-tag">📷 Recuerdos del corazón</div>
+    <h2 class="section-title">Momentos que atesoro</h2>
+    <div class="section-divider">💕</div>
+  </div>
+  <div class="gallery-track" id="gallery-track">
+    <div class="polaroid">
+      <img class="polaroid-img" src="https://i.ibb.co/jkQqZ7xk/Whats-App-Image-2026-06-03-at-8-23-57-AM.jpg" alt="Recuerdo 1" style="width:196px;height:180px;object-fit:cover;border-radius:2px;">
+      <p class="polaroid-caption">Tú siempre sonriendo, iluminando cada lugar que pisas</p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="https://i.ibb.co/1JmKyvky/Whats-App-Image-2026-06-03-at-8-24-01-AM-1.jpg" alt="Recuerdo 2" style="width:196px;height:180px;object-fit:cover;border-radius:2px;">
+      <p class="polaroid-caption">Cada momento contigo es un recuerdo que guardo en el alma</p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="https://i.ibb.co/4R1MFbFn/Whats-App-Image-2026-06-03-at-8-24-01-AM.jpg" alt="Recuerdo 3" style="width:196px;height:180px;object-fit:cover;border-radius:2px;">
+      <p class="polaroid-caption">Tu abrazo es el lugar más cálido del mundo entero</p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="https://i.ibb.co/bjfMsc5B/Whats-App-Image-2026-06-03-at-8-23-58-AM-1.jpg" alt="Recuerdo 4" style="width:196px;height:180px;object-fit:cover;border-radius:2px;">
+      <p class="polaroid-caption">Tu sonrisa me da fuerzas incluso en los días más difíciles</p>
+    </div>
+    <div class="polaroid">
+      <img class="polaroid-img" src="https://i.ibb.co/bcWwJYm/Whats-App-Image-2026-06-03-at-8-23-20-AM.jpg" alt="Recuerdo 5" style="width:196px;height:180px;object-fit:cover;border-radius:2px;">
+      <p class="polaroid-caption">Juntas somos más fuertes que cualquier tormenta</p>
+    </div>
+  </div>
+  <div class="gallery-arrows">
+    <button onclick="scrollGallery(-1)">←</button>
+    <button onclick="scrollGallery(1)">→</button>
+  </div>
+</section>
+
+<!-- 50 RAZONES -->
+<section id="razones">
+  <div class="section-header reveal">
+    <div class="section-tag">💝 Cincuenta motivos</div>
+    <h2 class="section-title">50 Razones por las que eres la mejor mamá del mundo</h2>
+    <div class="section-divider">🌸</div>
+  </div>
+  <div class="razones-grid" id="razones-grid"></div>
+</section>
+
+<!-- MÚSICA -->
+<section id="musica">
+  <div class="section-header reveal">
+    <div class="section-tag">🎵 Las canciones de nuestro corazón</div>
+    <h2 class="section-title">Tu playlist especial</h2>
+    <div class="section-divider">💕</div>
+  </div>
+  <div class="music-grid">
+    <div class="music-card reveal">
+      <iframe src="https://soundfly.es/track/169717/simplemente-gracias" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <div class="music-card reveal">
+      <iframe src="https://soundfly.es/track/51746/wake-me-up" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <div class="music-card reveal">
+      <iframe src="https://soundfly.es/track/1163275/como-te-pago" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <div class="music-card reveal">
+      <iframe src="https://soundfly.es/track/132048/me-enamora" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <div class="music-card reveal">
+      <iframe src="https://soundfly.es/track/175446/el-malo-remix" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- POEMAS -->
+<section id="poemas">
+  <div class="section-header reveal">
+    <div class="section-tag">📝 Palabras del alma</div>
+    <h2 class="section-title">Poemas para ti, mamá</h2>
+    <div class="section-divider">🌸</div>
+  </div>
+  <div class="poems-grid" id="poems-grid"></div>
+</section>
+
+<!-- CARTA -->
+<section id="carta">
+  <div class="section-header reveal">
+    <div class="section-tag">💌 Mi carta para ti</div>
+    <h2 class="section-title">Lo que nunca quiero que olvides</h2>
+    <div class="section-divider">❤️</div>
+  </div>
+  <div class="carta-wrapper reveal">
+    <h3 class="carta-title">Lo que nunca quiero que olvides</h3>
+    <p class="carta-text">
+      "Mamá, si algún día dudas de lo importante que eres, quiero que recuerdes que eres el corazón de esta familia. Eres la razón por la que tantas veces he encontrado fuerzas para seguir adelante. Gracias por cada abrazo, cada consejo, cada sacrificio y cada muestra de amor. Nunca habrá palabras suficientes para agradecerte todo lo que has hecho por mí.<br><br>
+      Eres la mujer más fuerte que conozco, la más valiente, la más hermosa. Eres mi ejemplo, mi hogar y mi orgullo más grande. Cada cosa que soy hoy, lo soy gracias a ti.<br><br>
+      Te amo infinitamente, mamá. Más de lo que las palabras pueden expresar. Eres y siempre serás la persona más importante de mi vida."
+    </p>
+    <p class="carta-firma">Con todo mi amor, tu hija ❤️</p>
+  </div>
+</section>
+
+<!-- CUENTA REGRESIVA -->
+<section id="sorpresa">
+  <div class="sorpresa-box reveal">
+    <div style="font-size:2.5rem;margin-bottom:1rem;">🎉 ✨ 🎉</div>
+    <h2 class="sorpresa-title">¡Una sorpresa te espera!</h2>
+    <p class="sorpresa-text">
+      "Mamá, este sábado estás invitada a algo muy especial. Algo bonito va a ocurrir y quiero que estés pendiente de las indicaciones de estos días. Será un momento lleno de amor, recuerdos y felicidad. No te lo pierdas." ❤️
+    </p>
+    <div class="countdown" id="countdown">
+      <div class="count-block"><span class="count-num" id="cd-days">--</span><span class="count-label">Días</span></div>
+      <div class="count-block"><span class="count-num" id="cd-hours">--</span><span class="count-label">Horas</span></div>
+      <div class="count-block"><span class="count-num" id="cd-mins">--</span><span class="count-label">Minutos</span></div>
+      <div class="count-block"><span class="count-num" id="cd-secs">--</span><span class="count-label">Segundos</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">Con todo mi amor para la mejor mamá del mundo ❤️</div>
+  <div class="footer-heart">💕 🌸 💕</div>
+  <div class="footer-contact">
+    📱 3054154137<br>
+    <em style="font-size:0.85rem;opacity:0.7">Por si quieres hablar con una amiga.</em>
+  </div>
+  <div class="footer-flowers">🌸 🌷 🌺 💐 🌸</div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- AUDIO (autoplay on enter) -->
+<audio id="bg-audio" loop>
+  <source src="https://s17.aconvert.com/convert/p3r68-cdx67/aa32w-dcxgf.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ──────────────────────────────────────────────
+// DATA
+// ──────────────────────────────────────────────
+const razones = [
+  "Porque siempre pusiste nuestra felicidad antes que la tuya.",
+  "Porque nunca dejaste de luchar por nuestra familia, incluso cuando era difícil.",
+  "Porque tu amor es el lugar más seguro del mundo.",
+  "Porque me enseñaste a levantarme después de cada caída.",
+  "Porque conviertes los días difíciles en días mejores con solo una sonrisa.",
+  "Porque tu abrazo cura todo lo que duele.",
+  "Porque me enseñaste que la valentía no es no tener miedo, sino seguir adelante a pesar de él.",
+  "Porque siempre encuentras la manera de hacer que todo esté bien.",
+  "Porque eres la voz que más necesito escuchar cuando me siento perdida.",
+  "Porque me amas de una forma incondicional que no tiene comparación.",
+  "Porque sacrificaste sueños para que los míos pudieran volar.",
+  "Porque me enseñaste que el trabajo duro tiene recompensa.",
+  "Porque en los momentos más oscuros, fuiste mi luz.",
+  "Porque me enseñaste a amar con todo el corazón.",
+  "Porque tu sonrisa es lo más hermoso que he visto en la vida.",
+  "Porque siempre supiste cómo escucharme, aunque no dijeras una sola palabra.",
+  "Porque me diste el regalo más grande: el ejemplo de cómo vivir.",
+  "Porque cada consejo tuyo es una lección que llevo grabada en el alma.",
+  "Porque me enseñaste a no rendirme cuando todo parece imposible.",
+  "Porque me has demostrado que el amor verdadero es acción, no solo palabras.",
+  "Porque cuando el mundo me cerró las puertas, tú siempre abriste la tuya.",
+  "Porque eres fuerte incluso cuando todo te exige serlo.",
+  "Porque me enseñaste a ver belleza en las cosas simples.",
+  "Porque defiendes a tu familia con una fiereza que me inspira cada día.",
+  "Porque nunca me has hecho sentir sola, aunque estuvieras cansada.",
+  "Porque tu perseverancia es la mayor lección que me has dado.",
+  "Porque me enseñaste el valor de la honestidad.",
+  "Porque me das fuerzas con solo saber que existes.",
+  "Porque conviertes el hogar en el lugar más cálido del mundo.",
+  "Porque tu amor no conoce condiciones ni límites.",
+  "Porque me enseñaste a ser generosa con quienes lo necesitan.",
+  "Porque celebras mis logros como si fueran los tuyos.",
+  "Porque me acompañas en mis fracasos sin juzgarme nunca.",
+  "Porque tu fortaleza me recuerda de qué estoy hecha.",
+  "Porque siempre encuentras motivos para agradecer la vida.",
+  "Porque me enseñaste que la familia es lo más sagrado que existe.",
+  "Porque me haces sentir que soy capaz de cualquier cosa.",
+  "Porque eres el mejor ejemplo de que el amor todo lo puede.",
+  "Porque me enseñaste a ser solidaria y a mirar a los demás.",
+  "Porque me das consejos que solo vienen de alguien que me conoce de verdad.",
+  "Porque eres la persona que más me conoce en este mundo.",
+  "Porque nunca te diste por vencida con nosotros.",
+  "Porque me enseñaste que el esfuerzo vale la pena.",
+  "Porque eres mi espejo y quiero ser tan buena persona como tú.",
+  "Porque tu presencia convierte cualquier momento en un recuerdo especial.",
+  "Porque me das la seguridad de que todo va a estar bien.",
+  "Porque eres la razón por la que creo en el amor incondicional.",
+  "Porque tus manos han construido el hogar más bonito del mundo.",
+  "Porque me enseñaste que la vida, aunque difícil, vale la pena vivirla.",
+  "Porque eres, simplemente, la mejor mamá que el universo pudo darme."
+];
+
+const poemas = [
+  {
+    title: "Mi hogar",
+    text: `Cuando el mundo se vuelve frío\ny los caminos se oscurecen,\ntus brazos son mi refugio,\nel lugar donde mis miedos se detienen.\n\nEres mi hogar, mamá,\nno de paredes ni de techo,\nsino de amor que no se acaba,\nde calor que llega al pecho.`
+  },
+  {
+    title: "La más valiente",
+    text: `Has cargado el peso del mundo\ncon una sonrisa en los labios,\ny cuando creíste que caías,\nvolviste a dar los pasos.\n\nValiente no es quien no tiene miedo,\nvaliente es quien ama y lucha igual,\ny tú, mamá, eres la más valiente,\nla más fuerte, la más real.`
+  },
+  {
+    title: "Tus manos",
+    text: `En tus manos está escrita mi historia,\ncada caricia, cada cuidado,\ncada vez que me tomaste de la mano\ncuando me sentía extraviada.\n\nTus manos son el mapa de tu amor,\nllenas de trabajo y de ternura,\nlas más hermosas del mundo entero,\nbendecidas por su propia dulzura.`
+  },
+  {
+    title: "Gracias, mamá",
+    text: `Gracias por cada madrugada\nen que velaste mi sueño,\npor cada vez que te sacrificaste\nsin decirme lo que ello te costó.\n\nGracias por estar siempre,\npor no soltarme jamás la mano,\npor ser la brújula de mi vida\nen cada camino lejano.`
+  },
+  {
+    title: "Tu sonrisa",
+    text: `Tu sonrisa es la primera luz\nque recuerdo haber visto,\nel primer regalo que la vida me dio\nantes de que yo lo hubiese pedido.\n\nY en los días más grises del mundo,\ntu sonrisa sigue siendo mi sol,\nel recordatorio de que soy amada,\nel amor en su forma mayor.`
+  },
+  {
+    title: "Orgullo",
+    text: `Cada vez que me preguntan\nde quién me siento más orgullosa,\nno dudo ni un instante:\nte llevo en mi respuesta dichosa.\n\nEres mi orgullo, mi ejemplo,\nla mujer que quiero ser,\nla prueba de que con amor y esfuerzo\nel mundo se puede vencer.`
+  },
+  {
+    title: "La mejor",
+    text: `No hay premio ni reconocimiento\nque alcance a describir lo que eres,\nni medalla que sea suficiente\npara honrar lo que tú te mereces.\n\nPero aquí, en estas palabras humildes,\nquiero decirte con todo mi amor:\neres la mejor mamá del mundo,\nel latido más grande de mi corazón.`
+  },
+  {
+    title: "El amor que no se nombra",
+    text: `Hay amores que no caben en palabras,\nque viven en los gestos y los silencios,\nen la manera en que me miras\ncuando crees que no me doy cuenta.\n\nEse amor eres tú, mamá,\nel que no necesita ser declarado,\nel que simplemente existe y es eterno,\nel más bonito que he encontrado.`
+  },
+  {
+    title: "Infinita",
+    text: `Si pudiera contar las estrellas del cielo,\naun así me faltarían para nombrarte,\nporque lo que soy y lo que seré\nsiempre tendrá tu huella y tu arte.\n\nSoy infinita porque tú me enseñaste\nque el amor no tiene fin ni techo,\nque valgo más de lo que imagino\ny que el mundo cabe en tu pecho.`
+  },
+  {
+    title: "Para siempre",
+    text: `Aunque pasen los años y cambie el mundo,\nautoque los caminos nos alejen,\nsabes que en mi corazón siempre habrá\nun lugar que solo a ti te pertenece.\n\nPara siempre serás mi mamá,\nmi historia, mi fuerza y mi luz,\nla persona por quien cada día\ndoy gracias a la vida por ser.`
+  }
+];
+
+// ──────────────────────────────────────────────
+// WELCOME SCREEN
+// ──────────────────────────────────────────────
+function enterPage() {
+  document.getElementById('welcome-screen').classList.add('hidden');
+  setTimeout(() => {
+    document.getElementById('welcome-screen').style.display = 'none';
+  }, 1000);
+  // Try to play audio
+  const audio = document.getElementById('bg-audio');
+  audio.volume = 0.35;
+  audio.play().catch(() => {});
+  initHearts();
+  initSparkles();
+}
+
+// ──────────────────────────────────────────────
+// FLOATING HEARTS
+// ──────────────────────────────────────────────
+function initHearts() {
+  const container = document.getElementById('hearts-container');
+  const heartChars = ['❤️','💕','💗','💖','💝','🌸','✨'];
+  function spawnHeart() {
+    const el = document.createElement('span');
+    el.className = 'floating-heart';
+    el.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (Math.random() * 1.2 + 0.6) + 'rem';
+    const dur = Math.random() * 8 + 7;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = Math.random() * 3 + 's';
+    container.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 4) * 1000);
+  }
+  for (let i = 0; i < 12; i++) setTimeout(spawnHeart, i * 600);
+  setInterval(spawnHeart, 2500);
+}
+
+// ──────────────────────────────────────────────
+// SPARKLE CANVAS
+// ──────────────────────────────────────────────
+function initSparkles() {
+  const canvas = document.getElementById('sparkle-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function spawnParticle() {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 3 + 1,
+      opacity: Math.random(),
+      speed: Math.random() * 0.5 + 0.2,
+      color: ['#f4a7b9','#d4a84b','#fce4ec','#e8819a'][Math.floor(Math.random()*4)]
+    });
+  }
+
+  for (let i = 0; i < 40; i++) spawnParticle();
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, i) => {
+      p.y -= p.speed;
+      p.opacity -= 0.003;
+      if (p.opacity <= 0) { particles.splice(i, 1); spawnParticle(); return; }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.opacity * 0.5;
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+// ──────────────────────────────────────────────
+// BUILD 50 REASONS
+// ──────────────────────────────────────────────
+const grid = document.getElementById('razones-grid');
+razones.forEach((r, i) => {
+  const card = document.createElement('div');
+  card.className = 'razon-card';
+  card.innerHTML = `<div class="razon-num">${String(i+1).padStart(2,'0')}</div><p class="razon-text">${r}</p>`;
+  grid.appendChild(card);
+});
+
+// ──────────────────────────────────────────────
+// BUILD POEMS
+// ──────────────────────────────────────────────
+const poemsGrid = document.getElementById('poems-grid');
+poemas.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'poem-card';
+  card.innerHTML = `<h3 class="poem-title">🌸 ${p.title}</h3><p class="poem-text">${p.text}</p>`;
+  poemsGrid.appendChild(card);
+});
+
+// ──────────────────────────────────────────────
+// SCROLL REVEAL
+// ──────────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .razon-card, .poem-card').forEach(el => observer.observe(el));
+
+// ──────────────────────────────────────────────
+// SCROLL TO TOP BUTTON
+// ──────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scroll-top');
+  if (window.scrollY > 400) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+
+// ──────────────────────────────────────────────
+// GALLERY SCROLL
+// ──────────────────────────────────────────────
+function scrollGallery(dir) {
+  const track = document.getElementById('gallery-track');
+  track.scrollBy({ left: dir * 260, behavior: 'smooth' });
+}
+
+// ──────────────────────────────────────────────
+// COUNTDOWN to next Saturday
+// ──────────────────────────────────────────────
+function getNextSaturday() {
+  const now = new Date();
+  const day = now.getDay();
+  const daysUntilSat = (6 - day + 7) % 7 || 7;
+  const sat = new Date(now);
+  sat.setDate(now.getDate() + daysUntilSat);
+  sat.setHours(12, 0, 0, 0);
+  return sat;
+}
+const target = getNextSaturday();
+function updateCountdown() {
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) {
+    document.getElementById('cd-days').textContent = '00';
+    document.getElementById('cd-hours').textContent = '00';
+    document.getElementById('cd-mins').textContent = '00';
+    document.getElementById('cd-secs').textContent = '00';
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ──────────────────────────────────────────────
+// LOVE POPUPS
+// ──────────────────────────────────────────────
+const loveMessages = [
+  "✨ Te amo tanto, mamá ✨",
+  "💕 Eres la mejor del mundo 💕",
+  "🌸 Gracias por todo lo que eres 🌸",
+  "❤️ Mi corazón siempre será tuyo ❤️",
+  "🌷 Eres mi mayor orgullo 🌷",
+  "💝 Nada en el mundo vale más que tú 💝",
+  "✨ Gracias por nunca soltarme la mano ✨"
+];
+let popupIdx = 0;
+function showPopup() {
+  const popup = document.getElementById('love-popup');
+  popup.textContent = loveMessages[popupIdx % loveMessages.length];
+  popup.classList.add('show');
+  popupIdx++;
+  setTimeout(() => popup.classList.remove('show'), 3500);
+}
+// Show popup every 25 seconds after entering
+setTimeout(() => {
+  showPopup();
+  setInterval(showPopup, 25000);
+}, 15000);
+
+// ──────────────────────────────────────────────
+// PARALLAX ON HERO BG FLOWERS
+// ──────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  document.querySelectorAll('.hero-bg-flower').forEach((el, i) => {
+    el.style.transform = `translateY(${scrollY * (0.1 + i * 0.05)}px)`;
+  });
+});
+</script>
+</body>
+</html>
